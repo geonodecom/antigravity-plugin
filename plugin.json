@@ -1,0 +1,21 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "geonode",
+  "displayName": "Geonode",
+  "version": "1.0.0",
+  "description": "Search the web, extract pages as Markdown, map and crawl sites, and run batch jobs through the hosted Geonode MCP server.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Use Geonode to fetch https://example.com and summarize what is on the page",
+    "Use Geonode to search the web for the latest release notes of this project's main framework and list what changed",
+    "Use Geonode to map the docs site of a library we use and list the pages about authentication"
+  ],
+  "author": {
+    "name": "Geonode",
+    "url": "https://geonode.com"
+  },
+  "homepage": "https://docs.geonode.com/docs/scraper-api/guides/mcp/00_overview",
+  "repository": "https://github.com/geonodecom/antigravity-plugin",
+  "license": "MIT",
+  "keywords": ["geonode", "web-search", "web-scraping", "page-extraction", "crawling", "markdown", "mcp"]
+}

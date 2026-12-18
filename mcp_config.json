@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "geonode": {
+      "serverUrl": "https://mcp.geonode.com/mcp"
+    }
+  }
+}

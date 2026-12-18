@@ -1,0 +1,29 @@
+name: Validate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  antigravity:
+    name: agy plugin validate --strict
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install the Antigravity CLI
+        run: |
+          mkdir -p "$RUNNER_TEMP/agy"
+          curl -fsSL https://antigravity.google/cli/install.sh -o "$RUNNER_TEMP/install.sh"
+          bash "$RUNNER_TEMP/install.sh" --dir "$RUNNER_TEMP/agy"
+          "$RUNNER_TEMP/agy/agy" --version
+      # --strict fails the job on any warning, not only on errors.
+      - name: Validate the plugin
+        run: '"$RUNNER_TEMP/agy/agy" plugin validate --strict .'
